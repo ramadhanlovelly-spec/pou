@@ -1,0 +1,104 @@
+import random
+
+def game_tebak_angka():
+    print("=" * 40)
+    print("      🎮 SELAMAT DATANG DI GAME")
+    print("         TEBAK ANGKA! 🎯")
+    print("=" * 40)
+    
+    # Pilih level kesulitan
+    print("\nPilih Level Kesulitan:")
+    print("1. Mudah   (1-50,  10 kesempatan)")
+    print("2. Sedang  (1-100,  7 kesempatan)")
+    print("3. Sulit   (1-200,  5 kesempatan)")
+    
+    pilihan = input("\nMasukkan pilihan (1/2/3): ")
+    
+    if pilihan == "1":
+        batas = 50
+        kesempatan = 10
+        level = "Mudah"
+    elif pilihan == "2":
+        batas = 100
+        kesempatan = 7
+        level = "Sedang"
+    elif pilihan == "3":
+        batas = 200
+        kesempatan = 5
+        level = "Sulit"
+    else:
+        print("Pilihan tidak valid! Default: Sedang")
+        batas = 100
+        kesempatan = 7
+        level = "Sedang"
+    
+    # Generate angka acak
+    angka_rahasia = random.randint(1, batas)
+    skor = 100
+    percobaan = 0
+    
+    print(f"\n✅ Level: {level}")
+    print(f"🔢 Tebak angka antara 1 - {batas}")
+    print(f"💡 Kesempatan: {kesempatan} kali")
+    print("-" * 40)
+    
+    while kesempatan > 0:
+        try:
+            tebakan = int(input(f"\n[Sisa {kesempatan} kesempatan] Tebakan kamu: "))
+            
+            if tebakan < 1 or tebakan > batas:
+                print(f"⚠️  Masukkan angka antara 1 - {batas}!")
+                continue
+            
+            percobaan += 1
+            kesempatan -= 1
+            skor -= 10  # Kurangi skor setiap tebakan
+            
+            if tebakan == angka_rahasia:
+                skor = max(skor, 10)  # Skor minimal 10
+                print("\n" + "🎉" * 20)
+                print(f"  SELAMAT! Kamu MENANG! 🏆")
+                print(f"  Angka yang benar: {angka_rahasia}")
+                print(f"  Jumlah percobaan: {percobaan}")
+                print(f"  ⭐ SKOR KAMU: {skor}")
+                print("🎉" * 20)
+                break
+                
+            elif tebakan < angka_rahasia:
+                selisih = angka_rahasia - tebakan
+                if selisih <= 5:
+                    print("🔥 Hampir! Angkanya lebih BESAR (sangat dekat!)")
+                elif selisih <= 15:
+                    print("📈 Angkanya lebih BESAR (agak dekat)")
+                else:
+                    print("⬆️  Angkanya lebih BESAR (masih jauh)")
+                    
+            else:
+                selisih = tebakan - angka_rahasia
+                if selisih <= 5:
+                    print("🔥 Hampir! Angkanya lebih KECIL (sangat dekat!)")
+                elif selisih <= 15:
+                    print("📉 Angkanya lebih KECIL (agak dekat)")
+                else:
+                    print("⬇️  Angkanya lebih KECIL (masih jauh)")
+        
+        except ValueError:
+            print("❌ Input tidak valid! Masukkan angka saja.")
+            continue
+    
+    else:
+        print("\n" + "💀" * 20)
+        print(f"  GAME OVER! Kamu kalah 😢")
+        print(f"  Angka yang benar adalah: {angka_rahasia}")
+        print("💀" * 20)
+    
+    # Main lagi?
+    print("\n" + "-" * 40)
+    ulang = input("🔄 Main lagi? (ya/tidak): ").lower()
+    if ulang in ["ya", "y", "yes"]:
+        game_tebak_angka()
+    else:
+        print("\n👋 Terima kasih sudah bermain! Sampai jumpa!")
+
+# Jalankan game
+game_tebak_angka()
